@@ -15,15 +15,12 @@ class Figex < Formula
   def install
     libexec.install Dir["*"]
 
-    (bin/"figex").write <<~EOS
-      #!/bin/bash
-      export JAVA_HOME="#{Formula["openjdk"].opt_prefix}"
-      exec "$JAVA_HOME/bin/java" -jar "#{libexec}/figex-cli-jvm-#{version}.jar" "$@"
-    EOS
-    (bin/"figex").chmod 0755
+    (bin/"figex").write_env_script libexec/"bin/figex-cli",
+                                   JAVA_HOME: formula_opt_prefix("openjdk")
   end
 
   test do
+    ENV["FIGMA_TOKEN"] = "dummy"
     output = shell_output("#{bin}/figex -c /tmp/nonexistent.json 2>&1", 128)
     assert_match "Config file does not exist", output
   end
