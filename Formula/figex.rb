@@ -16,7 +16,7 @@ class Figex < Formula
     libexec.install Dir["*"]
 
     (bin/"figex").write_env_script libexec/"bin/figex-cli",
-                                   JAVA_HOME: Formula["openjdk"].opt_prefix
+                                   JAVA_HOME: formula_opt_prefix("openjdk")
   end
 
   test do

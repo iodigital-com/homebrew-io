@@ -16,7 +16,7 @@ class Lokex < Formula
     libexec.install Dir["*"]
 
     (bin/"lokex").write_env_script libexec/"bin/lokex-cli",
-                                   JAVA_HOME: Formula["openjdk"].opt_prefix
+                                   JAVA_HOME: formula_opt_prefix("openjdk")
   end
 
   test do
