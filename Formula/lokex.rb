@@ -15,15 +15,12 @@ class Lokex < Formula
   def install
     libexec.install Dir["*"]
 
-    (bin/"lokex").write <<~EOS
-      #!/bin/bash
-      export JAVA_HOME="#{Formula["openjdk"].opt_prefix}"
-      exec "$JAVA_HOME/bin/java" -jar "#{libexec}/lokex-cli-jvm-#{version}.jar" "$@"
-    EOS
-    (bin/"lokex").chmod 0755
+    (bin/"lokex").write_env_script libexec/"bin/lokex-cli",
+                                   JAVA_HOME: Formula["openjdk"].opt_prefix
   end
 
   test do
+    ENV["LOKALISE_TOKEN"] = "dummy"
     output = shell_output("#{bin}/lokex -c /tmp/nonexistent.json 2>&1", 128)
     assert_match "No such file", output
   end
