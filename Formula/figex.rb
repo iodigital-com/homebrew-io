@@ -1,8 +1,8 @@
 class Figex < Formula
   desc "Utility tool to export styles and icons from Figma using the Figma REST API"
   homepage "https://github.com/iodigital-com/figex"
-  url "https://github.com/iodigital-com/figex/releases/download/1.0.36834034503/figex-1.0.36834034503.zip"
-  sha256 "e1c29943498efec08276267acc1669ba7a0795c015c9da1d7910e492a860cb5a"
+  url "https://github.com/iodigital-com/figex/releases/download/1.0.48018739565/figex-1.0.48018739565.zip"
+  sha256 "1c26066c118685aaedc74be690dab28ee29a06c8a16b5a358c76e53a345eace1"
   license "MIT"
 
   livecheck do
